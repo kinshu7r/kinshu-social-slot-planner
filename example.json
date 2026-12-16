@@ -1,0 +1,23 @@
+{
+  "minimum_gap_minutes": 60,
+  "posts": [
+    {
+      "id": "east",
+      "account": "studio",
+      "zone": "America/New_York",
+      "when": "2026-12-19T10:00:00-05:00"
+    },
+    {
+      "id": "west",
+      "account": "studio",
+      "zone": "America/Los_Angeles",
+      "when": "2026-12-19T07:30:00-08:00"
+    },
+    {
+      "id": "partner",
+      "account": "partner",
+      "zone": "Europe/London",
+      "when": "2026-12-19T15:00:00+00:00"
+    }
+  ]
+}
