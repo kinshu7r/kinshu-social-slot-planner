@@ -1,6 +1,5 @@
 from pathlib import Path
 import json
-import shutil
 import subprocess
 import sys
 import tempfile
@@ -39,6 +38,7 @@ with tempfile.TemporaryDirectory() as directory:
         return json.loads(result.stdout)
 
     job = json.loads((ROOT / "example.json").read_text(encoding="utf-8"))
-' + edge_checks.strip('
-') + '
+    job["posts"][0]["when"] = "2026-12-10T09:00:00"
+    test_case(job, "include an offset")
+
 print("Example, invalid input and edge case passed")

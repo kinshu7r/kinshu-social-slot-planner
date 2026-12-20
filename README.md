@@ -22,3 +22,39 @@ Supply integer `minimum_gap_minutes` and a list of `posts` with unique `id`, `ac
 Upload the individual skill ZIP in Claude under Customize → Skills. Enable the skill and ask it to perform the workflow described in SKILL.md. Running the bundled script requires a Claude environment with code execution.
 
 Original implementation for Kinshu.ai. Runtime uses the Python standard library. The data and files stay local when the command is run locally.
+
+## Example result
+
+Run `python3 scripts/run.py example.json` from the repository root. The included sample produces this output.
+
+```json
+{
+  "schedule": [
+    {
+      "id": "partner",
+      "account": "partner",
+      "utc": "2026-12-19T15:00:00+00:00"
+    },
+    {
+      "id": "east",
+      "account": "studio",
+      "utc": "2026-12-19T15:00:00+00:00"
+    },
+    {
+      "id": "west",
+      "account": "studio",
+      "utc": "2026-12-19T15:30:00+00:00"
+    }
+  ],
+  "conflicts": [
+    {
+      "account": "studio",
+      "earlier": "east",
+      "later": "west",
+      "gap_minutes": 30.0
+    }
+  ]
+}
+```
+
+[Report a problem or propose a change](CONTRIBUTING.md)
